@@ -854,5 +854,173 @@ try{
 }catch(e){}
 })();
 </script>
+  <!-- ===== CYBERPUNK MOUSE CURSOR ===== -->
+
+<style>
+@media (pointer: fine) {
+
+  html.has-cyber-cursor,
+  html.has-cyber-cursor * {
+    cursor: none !important;
+  }
+
+  .cyber-ring,
+  .cyber-dot {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 99999;
+    opacity: 0;
+    transform: translate(-50%, -50%);
+  }
+
+  /* Neon targeting ring */
+  .cyber-ring {
+    width: 32px;
+    height: 32px;
+    border: 1px solid #32ff87;
+    border-radius: 50%;
+
+    box-shadow:
+      0 0 10px rgba(50,255,135,.7),
+      inset 0 0 8px rgba(50,255,135,.2);
+
+    transition:
+      width .2s ease,
+      height .2s ease,
+      background .2s ease;
+  }
+
+  /* Outer cyber targeting circle */
+  .cyber-ring::before {
+    content: "";
+    position: absolute;
+    inset: -7px;
+    border: 1px dashed rgba(50,255,135,.35);
+    border-radius: 50%;
+    animation: cyber-spin 5s linear infinite;
+  }
+
+  /* Central neon dot */
+  .cyber-dot {
+    width: 5px;
+    height: 5px;
+    background: #32ff87;
+    border-radius: 50%;
+
+    box-shadow:
+      0 0 10px #32ff87,
+      0 0 20px rgba(50,255,135,.6);
+  }
+
+  /* Hover effect */
+  .cyber-ring.hover {
+    width: 46px;
+    height: 46px;
+    background: rgba(50,255,135,.08);
+  }
+
+  /* Click effect */
+  .cyber-ring.click {
+    width: 20px;
+    height: 20px;
+  }
+
+  @keyframes cyber-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+}
+</style>
+
+<div id="cyberRing"
+     class="cyber-ring"
+     aria-hidden="true"></div>
+
+<div id="cyberDot"
+     class="cyber-dot"
+     aria-hidden="true"></div>
+
+<script>
+(function () {
+
+  // Desktop mouse only
+  if (
+    !window.matchMedia("(pointer: fine)").matches ||
+    window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches
+  ) return;
+
+  const ring = document.getElementById("cyberRing");
+  const dot = document.getElementById("cyberDot");
+
+  if (!ring || !dot) return;
+
+  document.documentElement.classList.add(
+    "has-cyber-cursor"
+  );
+
+  let mouseX = -100;
+  let mouseY = -100;
+
+  let ringX = -100;
+  let ringY = -100;
+
+  // Mouse tracking
+  document.addEventListener("mousemove", function(e) {
+
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+
+    ring.style.opacity = "1";
+    dot.style.opacity = "1";
+
+    dot.style.left = mouseX + "px";
+    dot.style.top = mouseY + "px";
+
+    const interactive = e.target.closest(
+      "a, button, input, textarea, select, [role='button']"
+    );
+
+    ring.classList.toggle("hover", !!interactive);
+
+  }, { passive: true });
+
+  // Smooth trailing animation
+  function animate() {
+
+    ringX += (mouseX - ringX) * 0.2;
+    ringY += (mouseY - ringY) * 0.2;
+
+    ring.style.left = ringX + "px";
+    ring.style.top = ringY + "px";
+
+    requestAnimationFrame(animate);
+  }
+
+  animate();
+
+  // Click effect
+  document.addEventListener("mousedown", function() {
+    ring.classList.add("click");
+  });
+
+  document.addEventListener("mouseup", function() {
+    ring.classList.remove("click");
+  });
+
+  // Hide when leaving the page
+  document.addEventListener("mouseleave", function() {
+    ring.style.opacity = "0";
+    dot.style.opacity = "0";
+  });
+
+})();
+</script>
+
+<!-- ===== END CYBER CURSOR ===== -->
 </body>
 </html>
