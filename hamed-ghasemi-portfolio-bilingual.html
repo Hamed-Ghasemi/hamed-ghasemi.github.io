@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#000703">
+<title>Hamed Ghasemi | Software Developer &amp; Network Security Specialist</title>
+<meta name="description" content="Hamed Ghasemi — software developer, network and cybersecurity specialist. Experience in software engineering, penetration testing, and computer networks.">
+<meta property="og:title" content="Hamed Ghasemi | Software, Networks &amp; Cybersecurity">
+<meta property="og:description" content="Personal portfolio of Hamed Ghasemi: software development, network security, penetration testing and AI.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US" id="ogLocale">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='50,4 92,27 92,73 50,96 8,73 8,27' fill='none' stroke='%2336ff84' stroke-width='7'/%3E%3Ctext x='50' y='62' font-size='35' fill='%2336ff84' text-anchor='middle' font-family='monospace'%3EHG%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Orbitron:wght@500;700;900&amp;family=Share+Tech+Mono&amp;family=Vazirmatn:wght@300;400;500;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+/* ============ ROOT / RESET ============ */
+:root{
+  --bg:#000703;
+  --bg2:#04120a;
+  --panel:rgba(4,27,13,.62);
+  --panel2:rgba(2,15,7,.85);
+  --neon:#36ff84;
+  --forest:#008b4a;
+  --green:#91ffb4;
+  --text:#d4ffe0;
+  --muted:#83ac90;
+  --line:rgba(50,255,135,.16);
+  --line2:rgba(50,255,135,.35);
+  --mono:'Share Tech Mono','Courier New',monospace;
+  --sans:'Vazirmatn','Segoe UI',Tahoma,sans-serif;
+  --display:'Orbitron','Vazirmatn',sans-serif;
+  --hex:polygon(50% 0,93% 25%,93% 75%,50% 100%,7% 75%,7% 25%);
+  --chamfer:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:var(--sans);background:var(--bg);color:var(--text);line-height:1.9;overflow-x:hidden;font-size:16px}
+a{color:var(--neon)}
+img,svg{display:block;max-width:100%}
+button{font-family:inherit}
+::selection{background:var(--neon);color:#001708}
+::-webkit-scrollbar{width:9px;background:#000602}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--neon),var(--forest));border-radius:6px}
+:focus-visible{outline:2px dashed var(--neon);outline-offset:3px}
+
+/* ============ UTILITIES ============ */
+.wrap{width:min(1180px,92%);margin-inline:auto}
+.mono{font-family:var(--mono)}
+.chamfer{clip-path:var(--chamfer)}
+section{padding:110px 0;position:relative}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* ============ GLOBAL FX LAYERS ============ */
+.grid-bg{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:linear-gradient(rgba(50,255,135,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(50,255,135,.045) 1px,transparent 1px);
+  background-size:52px 52px;
+  -webkit-mask-image:radial-gradient(ellipse 90% 70% at 50% 40%,#000 30%,transparent 100%);
+  mask-image:radial-gradient(ellipse 90% 70% at 50% 40%,#000 30%,transparent 100%);
+}
+.scanlines{position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.5;
+  background:repeating-linear-gradient(0deg,rgba(0,0,0,.14) 0 1px,transparent 1px 3px);
+  animation:crt 8s linear infinite}
+@keyframes crt{0%,100%{opacity:.5}50%{opacity:.38}}
+.cursor-glow{position:fixed;top:0;left:0;width:360px;height:360px;border-radius:50%;pointer-events:none;z-index:2;
+  background:radial-gradient(circle,rgba(50,255,135,.07) 0%,transparent 62%);transform:translate(-50%,-50%);mix-blend-mode:screen}
+#progress{position:fixed;top:0;inset-inline-start:0;height:3px;width:0;z-index:120;
+  background:linear-gradient(to left,var(--neon),var(--forest));box-shadow:0 0 12px rgba(50,255,135,.7)}
+main{position:relative;z-index:1}
+
+/* ============ PRELOADER ============ */
+#preloader{position:fixed;inset:0;z-index:500;background:var(--bg);display:flex;align-items:center;justify-content:center;
+  transition:opacity .5s ease,visibility .5s;cursor:pointer}
+#preloader.done{opacity:0;visibility:hidden}
+.boot-lines{direction:ltr;text-align:left;font-family:var(--mono);color:var(--green);font-size:.95rem;line-height:2;min-width:min(420px,80vw)}
+.boot-lines .dim{color:var(--muted)}
+.boot-lines .ok{color:var(--neon)}
+
+/* ============ NAV ============ */
+#nav{position:fixed;top:0;inset-inline:0;z-index:110;padding-block:1.1rem;transition:.35s ease}
+#nav.scrolled{background:rgba(0,7,3,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);padding-block:.55rem}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.logo{display:flex;align-items:center;gap:.65rem;font-weight:800;font-size:1.3rem;color:var(--text);text-decoration:none}
+.logo .hexlogo{width:34px;height:34px;animation:spin 14s linear infinite}
+.logo b{color:var(--neon);font-family:var(--mono);font-weight:400;font-size:1rem}
+.nav-links{display:flex;gap:1.9rem;align-items:center}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:.97rem;padding-block:.35rem;position:relative;transition:color .25s}
+.nav-links a::after{content:'';position:absolute;bottom:0;inset-inline:0;height:2px;background:linear-gradient(to left,var(--neon),var(--forest));
+  transform:scaleX(0);transform-origin:100% 50%;transition:transform .3s ease}
+.nav-links a:hover,.nav-links a.active{color:var(--neon)}
+.nav-links a:hover::after,.nav-links a.active::after{transform:scaleX(1)}
+.hamburger{display:none;background:none;border:1px solid var(--line);padding:.6rem .55rem;cursor:pointer;flex-direction:column;gap:5px}
+.hamburger span{display:block;width:22px;height:2px;background:var(--neon);transition:.3s}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* ============ HERO ============ */
+.hero{min-height:100svh;display:flex;align-items:center;padding:120px 0 80px;position:relative;overflow:hidden}
+#net{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.hero-glow{position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(640px 420px at 72% 28%,rgba(50,255,135,.09),transparent 62%),
+             radial-gradient(520px 420px at 18% 78%,rgba(0,138,69,.07),transparent 62%)}
+.hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.12fr .88fr;gap:3rem;align-items:center}
+.status-pill{display:inline-flex;align-items:center;gap:.6rem;padding:.42rem 1.05rem;border:1px solid rgba(114,255,166,.4);
+  border-radius:999px;color:var(--green);background:rgba(114,255,166,.06);font-size:.84rem;font-weight:500}
+.status-pill::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--green);
+  box-shadow:0 0 0 0 rgba(114,255,166,.55);animation:pulse 2s infinite}
+.hero-hello{font-family:var(--mono);color:var(--neon);letter-spacing:4px;font-size:.88rem;margin:1.6rem 0 .4rem;text-align:right}
+.hero-name{font-size:clamp(2.5rem,6vw,4.2rem);font-weight:900;line-height:1.35;
+  background:linear-gradient(115deg,#e1ffe9 30%,#abffd0 60%,#36ff84);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 22px rgba(50,255,135,.3))}
+.glitch{position:relative;z-index:0;display:inline-block}
+.glitch::before,.glitch::after{content:attr(data-text);position:absolute;inset:0;opacity:.85;pointer-events:none}
+.glitch::before{color:var(--forest);z-index:-1;animation:glitchA 4.2s infinite linear}
+.glitch::after{color:var(--neon);z-index:-2;animation:glitchB 5.1s infinite linear}
+.hero-en{font-family:var(--display);color:var(--muted);letter-spacing:6px;font-size:.8rem;margin-top:.6rem;direction:ltr;text-align:right}
+.hero-en b{color:var(--forest);font-weight:500}
+.hero-type{display:flex;align-items:center;gap:.6rem;margin-top:1.4rem;font-size:clamp(1.05rem,2.4vw,1.45rem);
+  color:var(--green);font-weight:500;min-height:2.4em;flex-wrap:wrap}
+.hero-type .tagmark{font-family:var(--mono);color:var(--neon);font-size:1em;letter-spacing:1px}
+#typed{color:var(--text);font-weight:700}
+.type-cursor{display:inline-block;width:10px;height:1.35em;background:var(--neon);margin-inline-start:3px;
+  vertical-align:-.22em;animation:blink 1s steps(2) infinite}
+.hero-desc{color:var(--muted);max-width:560px;margin-top:1.3rem;font-size:1.02rem}
+.hero-desc b{color:var(--neon);font-weight:600}
+.hero-cta{display:flex;gap:1rem;flex-wrap:wrap;margin-top:2.2rem}
+.btn{display:inline-flex;align-items:center;gap:.55rem;padding:.88rem 1.9rem;font-size:.98rem;font-weight:700;
+  text-decoration:none;cursor:pointer;border:none;transition:.3s ease;clip-path:var(--chamfer)}
+.btn-primary{background:linear-gradient(120deg,#36ff84,#078c4b);color:#001708;
+  box-shadow:0 0 22px rgba(50,255,135,.35)}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 0 38px rgba(50,255,135,.6)}
+.btn-ghost{background:rgba(50,255,135,.05);border:1px solid var(--line2);color:var(--text)}
+.btn-ghost:hover{border-color:var(--neon);color:var(--neon);box-shadow:0 0 22px rgba(50,255,135,.18);transform:translateY(-3px)}
+.btn svg{width:18px;height:18px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:3rem}
+.stat{background:var(--panel);border:1px solid var(--line);padding:1.05rem .6rem;text-align:center;position:relative;
+  clip-path:polygon(9px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%,0 9px)}
+.stat-num{font-size:1.85rem;font-weight:800;line-height:1.3;
+  background:linear-gradient(120deg,#d4ffe0,#36ff84);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat-label{font-size:.8rem;color:var(--muted)}
+
+/* hero visual */
+.hero-visual{position:relative;width:min(360px,78vw);aspect-ratio:1;margin-inline:auto}
+.ring{position:absolute;border-radius:50%;pointer-events:none}
+.ring.r1{inset:0;border:1px dashed rgba(50,255,135,.45);animation:spin 26s linear infinite}
+.ring.r1::before{content:'';position:absolute;top:-4px;inset-inline-start:calc(50% - 4px);width:8px;height:8px;border-radius:50%;
+  background:var(--neon);box-shadow:0 0 12px var(--neon)}
+.ring.r2{inset:-24px;border:1px solid rgba(0,138,69,.3);animation:spin 44s linear infinite reverse}
+.ring.r2::before{content:'';position:absolute;bottom:6px;inset-inline-start:-4px;width:7px;height:7px;border-radius:50%;
+  background:var(--forest);box-shadow:0 0 10px var(--forest)}
+.ring.r3{inset:30px;border:1px dotted rgba(172,255,202,.16);animation:spin 70s linear infinite}
+.hex-frame{position:absolute;inset:13%;display:flex;align-items:center;justify-content:center;
+  clip-path:var(--hex);background:linear-gradient(155deg,rgba(50,255,135,.16),rgba(1,13,6,.94) 46%,rgba(0,138,69,.14));
+  filter:drop-shadow(0 0 26px rgba(50,255,135,.28))}
+.hex-scan{position:absolute;inset:0;clip-path:var(--hex);overflow:hidden}
+.hex-scan::before{content:'';position:absolute;inset-inline:0;height:44%;top:-46%;
+  background:linear-gradient(transparent,rgba(50,255,135,.2),transparent);animation:scanY 4.5s ease-in-out infinite}
+.robot-svg{width:56%;height:auto}
+.robot-eye{animation:blinkEye 4.6s infinite;transform-origin:center}
+.float-chip{position:absolute;font-family:var(--mono);font-size:.72rem;letter-spacing:1px;padding:.38rem .75rem;
+  background:rgba(0,13,6,.9);border:1px solid var(--line);color:var(--neon);animation:float 5.5s ease-in-out infinite;z-index:3}
+.fc1{top:2%;inset-inline-end:0;animation-delay:.2s}
+.fc2{bottom:6%;inset-inline-start:-2%;animation-delay:1.4s;color:var(--green);border-color:rgba(114,255,166,.3)}
+.fc3{top:44%;inset-inline-start:-9%;animation-delay:2.6s;color:var(--forest);border-color:rgba(0,138,69,.3)}
+.scroll-hint{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);width:26px;height:44px;
+  border:2px solid rgba(50,255,135,.45);border-radius:14px;z-index:3}
+.scroll-hint::before{content:'';position:absolute;top:7px;left:50%;width:4px;height:8px;margin-left:-2px;border-radius:3px;
+  background:var(--neon);animation:wheel 1.8s ease-in-out infinite}
+
+/* ============ KEYFRAMES (base) ============ */
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes blink{50%{opacity:0}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(114,255,166,.55)}70%{box-shadow:0 0 0 9px rgba(114,255,166,0)}100%{box-shadow:0 0 0 0 rgba(114,255,166,0)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-11px)}}
+@keyframes scanY{0%{top:-46%}100%{top:112%}}
+@keyframes wheel{0%{transform:translateY(0);opacity:1}70%{transform:translateY(13px);opacity:0}100%{opacity:0}}
+@keyframes blinkEye{0%,91%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
+@keyframes glitchA{
+  0%,87%{clip-path:inset(100% 0 0 0);transform:none;opacity:0}
+  88%{clip-path:inset(8% 0 74% 0);transform:translate(-4px,2px);opacity:.85}
+  90%{clip-path:inset(62% 0 10% 0);transform:translate(4px,-2px);opacity:.85}
+  92%{clip-path:inset(34% 0 44% 0);transform:translate(-3px,1px);opacity:.85}
+  94%{clip-path:inset(80% 0 4% 0);transform:translate(3px,2px);opacity:.85}
+  96%{clip-path:inset(24% 0 58% 0);transform:translate(-2px,-1px);opacity:.85}
+  98%,100%{clip-path:inset(100% 0 0 0);transform:none;opacity:0}
+}
+@keyframes glitchB{
+  0%,78%{clip-path:inset(0 0 100% 0);transform:none;opacity:0}
+  79%{clip-path:inset(55% 0 22% 0);transform:translate(4px,1px);opacity:.85}
+  82%{clip-path:inset(10% 0 78% 0);transform:translate(-4px,-2px);opacity:.85}
+  85%{clip-path:inset(70% 0 8% 0);transform:translate(3px,2px);opacity:.85}
+  88%{clip-path:inset(40% 0 38% 0);transform:translate(-3px,1px);opacity:.85}
+  91%,100%{clip-path:inset(0 0 100% 0);transform:none;opacity:0}
+}
+/* ============ SECTION HEADERS ============ */
+.sec-head{margin-bottom:3.4rem;max-width:640px}
+.sec-tag{font-family:var(--mono);color:var(--forest);font-size:.85rem;letter-spacing:3px;display:flex;align-items:center;gap:.7rem}
+.sec-tag::before{content:'';width:34px;height:1px;background:var(--forest)}
+.sec-title{font-size:clamp(1.7rem,4vw,2.5rem);font-weight:900;margin-top:.7rem;line-height:1.4}
+.sec-title span{color:var(--neon)}
+.sec-sub{color:var(--muted);margin-top:.6rem;font-size:.98rem}
+
+/* ============ ABOUT ============ */
+#about{background:linear-gradient(180deg,transparent,rgba(2,17,8,.7) 22%,rgba(2,17,8,.7) 78%,transparent)}
+.about-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:3.4rem;align-items:start}
+.about-lead{font-size:1.28rem;font-weight:500;line-height:2.1}
+.about-lead b{color:var(--neon)}
+.about-lead .hl{color:var(--forest)}
+.about-text{color:var(--muted);margin-top:1.3rem}
+.about-text b{color:var(--text)}
+.term{background:var(--panel2);border:1px solid var(--line);font-family:var(--mono);font-size:.9rem;
+  clip-path:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px)}
+.term-bar{display:flex;align-items:center;gap:.5rem;padding:.6rem .95rem;border-bottom:1px solid var(--line);direction:ltr}
+.term-bar i{width:11px;height:11px;border-radius:50%;display:inline-block}
+.term-bar i:nth-child(1){background:#109954}.term-bar i:nth-child(2){background:#36c477}.term-bar i:nth-child(3){background:#55ee96}
+.term-bar .tt{margin-inline-start:auto;color:var(--muted);font-size:.78rem}
+.term-body{padding:1.15rem 1.25rem;line-height:2.05;direction:ltr;text-align:left;overflow-x:auto}
+.term-body .c1{color:var(--neon)}.term-body .c2{color:var(--green)}.term-body .c3{color:var(--forest)}
+.term-body .c4{color:var(--muted)}.term-body .c5{color:#8affb0}
+.term-cursor{display:inline-block;width:9px;height:1.05em;background:var(--green);vertical-align:-.15em;animation:blink 1.1s steps(2) infinite}
+.about-tags{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.6rem}
+.tag{font-size:.82rem;padding:.4rem .95rem;border:1px solid var(--line);color:var(--muted);background:rgba(50,255,135,.04);
+  clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);transition:.25s}
+.tag:hover{color:var(--neon);border-color:var(--line2);transform:translateY(-2px)}
+
+/* ============ SKILLS ============ */
+.skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.skill-card{background:var(--panel);border:1px solid var(--line);padding:1.7rem 1.5rem;position:relative;overflow:hidden;
+  clip-path:polygon(18px 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%,0 18px);transition:.35s ease}
+.skill-card::before{content:'';position:absolute;top:0;inset-inline:0;height:3px;
+  background:linear-gradient(to left,var(--neon),var(--forest));transform:scaleX(0);transform-origin:0 50%;transition:transform .4s ease}
+.skill-card:hover{transform:translateY(-6px);border-color:var(--line2);box-shadow:0 18px 40px -18px rgba(50,255,135,.25)}
+.skill-card:hover::before{transform:scaleX(1)}
+.skill-ico{width:52px;height:52px;margin-bottom:1.1rem;color:var(--neon)}
+.skill-card:nth-child(even) .skill-ico{color:var(--forest)}
+.skill-name{font-weight:800;font-size:1.12rem}
+.skill-lvl{font-family:var(--mono);font-size:.78rem;color:var(--muted);margin-top:.15rem;direction:ltr;text-align:right}
+.bar{height:7px;background:rgba(172,255,202,.07);margin-top:1rem;overflow:hidden;clip-path:polygon(0 0,100% 0,calc(100% - 4px) 100%,4px 100%)}
+.bar i{display:block;height:100%;width:0;transition:width 1.4s cubic-bezier(.22,1,.36,1)}
+.bar i.g1{background:linear-gradient(90deg,#078c4b,#36ff84);box-shadow:0 0 10px rgba(50,255,135,.55)}
+.bar i.g2{background:linear-gradient(90deg,#00612e,#008b4a);box-shadow:0 0 10px rgba(0,138,69,.5)}
+.bar i.g3{background:linear-gradient(90deg,#0f7a42,#91ffb4);box-shadow:0 0 10px rgba(114,255,166,.5)}
+.skill-note{font-size:.88rem;color:var(--muted);margin-top:1.05rem;line-height:1.9}
+
+/* marquee */
+.marquee{margin-top:3.2rem;border-block:1px solid var(--line);padding-block:1.05rem;overflow:hidden;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.marquee-track{display:flex;gap:3.2rem;width:max-content;animation:scrollX 30s linear infinite}
+.marquee-track span{font-family:var(--mono);color:var(--muted);font-size:.95rem;letter-spacing:2px;white-space:nowrap;display:flex;align-items:center;gap:3.2rem}
+.marquee-track span::after{content:'◆';color:var(--neon);font-size:.6rem}
+@keyframes scrollX{to{transform:translateX(50%)}}
+
+/* ============ TIMELINE ============ */
+#exp{background:linear-gradient(180deg,transparent,rgba(2,17,8,.7) 22%,rgba(2,17,8,.7) 78%,transparent)}
+.tl{position:relative;padding-inline-start:2.6rem}
+.tl::before{content:'';position:absolute;inset-inline-start:8px;top:8px;bottom:8px;width:2px;
+  background:linear-gradient(180deg,var(--neon),var(--forest) 70%,transparent)}
+.tl-item{position:relative;margin-bottom:2.2rem}
+.tl-item:last-child{margin-bottom:0}
+.tl-item::before{content:'';position:absolute;inset-inline-start:calc(-2.6rem + 2px);top:1.55rem;width:14px;height:14px;
+  background:var(--bg);border:3px solid var(--neon);border-radius:50%;box-shadow:0 0 14px rgba(50,255,135,.6)}
+.tl-item:nth-child(even)::before{border-color:var(--forest);box-shadow:0 0 14px rgba(0,138,69,.55)}
+.tl-card{background:var(--panel);border:1px solid var(--line);padding:1.5rem 1.7rem;transition:.3s;
+  clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px)}
+.tl-card:hover{border-color:var(--line2);transform:translateX(-6px)}
+.tl-date{font-family:var(--mono);color:var(--neon);font-size:.8rem;letter-spacing:1px}
+.tl-item:nth-child(even) .tl-date{color:var(--forest)}
+.tl-role{font-weight:800;font-size:1.18rem;margin-top:.3rem}
+.tl-co{color:var(--muted);font-size:.92rem;display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+.tl-co .loc{font-size:.8rem;font-family:var(--mono);border:1px solid var(--line);padding:.05rem .55rem;color:var(--muted)}
+.tl-list{margin-top:.85rem;padding-inline-start:1.2rem;color:var(--muted);font-size:.95rem}
+.tl-list li{margin-bottom:.4rem}
+.tl-list li::marker{color:var(--neon)}
+.tl-tags{display:flex;gap:.55rem;flex-wrap:wrap;margin-top:1rem}
+.tl-tags .tag{font-size:.74rem;padding:.28rem .7rem}
+
+/* ============ PROJECTS ============ */
+.proj-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.6rem}
+.proj-card{position:relative;background:var(--panel);border:1px solid var(--line);overflow:hidden;display:flex;flex-direction:column;
+  clip-path:polygon(20px 0,100% 0,100% calc(100% - 20px),calc(100% - 20px) 100%,0 100%,0 20px);transition:.35s ease}
+.proj-card:hover{transform:translateY(-7px);border-color:var(--line2);box-shadow:0 22px 46px -18px rgba(50,255,135,.28)}
+.proj-vis{height:190px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.pv1{background:radial-gradient(circle at 32% 30%,rgba(50,255,135,.2),transparent 55%),radial-gradient(circle at 78% 75%,rgba(0,138,69,.16),transparent 50%),#020b05}
+.pv2{background:radial-gradient(circle at 70% 30%,rgba(114,255,166,.16),transparent 55%),radial-gradient(circle at 20% 80%,rgba(50,255,135,.14),transparent 50%),#020b05}
+.pv3{background:radial-gradient(circle at 30% 70%,rgba(0,138,69,.18),transparent 55%),radial-gradient(circle at 80% 25%,rgba(50,255,135,.15),transparent 50%),#020b05}
+.pv4{background:radial-gradient(circle at 60% 65%,rgba(50,255,135,.18),transparent 55%),radial-gradient(circle at 25% 30%,rgba(114,255,166,.13),transparent 50%),#020b05}
+.pv5{background:radial-gradient(circle at 25% 35%,rgba(0,138,69,.15),transparent 55%),radial-gradient(circle at 75% 70%,rgba(50,255,135,.16),transparent 50%),#020b05}
+.pv6{background:radial-gradient(circle at 50% 45%,rgba(50,255,135,.16),transparent 55%),radial-gradient(circle at 85% 80%,rgba(0,138,69,.13),transparent 50%),#020b05}
+.proj-vis svg{width:120px;height:120px;color:var(--neon);filter:drop-shadow(0 0 14px rgba(50,255,135,.45))}
+.proj-card:nth-child(3n) .proj-vis svg{color:var(--forest);filter:drop-shadow(0 0 14px rgba(0,138,69,.4))}
+.proj-vis .pv-num{position:absolute;top:12px;inset-inline-start:16px;font-family:var(--mono);font-size:2.6rem;font-weight:700;
+  color:transparent;-webkit-text-stroke:1px rgba(50,255,135,.35);direction:ltr}
+.proj-card:nth-child(3n) .pv-num{-webkit-text-stroke:1px rgba(0,138,69,.35)}
+.proj-vis .pv-tag{position:absolute;bottom:12px;inset-inline-end:14px;font-family:var(--mono);font-size:.7rem;
+  color:var(--green);border:1px solid rgba(114,255,166,.35);padding:.18rem .6rem;background:rgba(2,12,6,.75)}
+.proj-body{padding:1.45rem 1.6rem 1.6rem;flex:1;display:flex;flex-direction:column}
+.proj-name{font-weight:800;font-size:1.17rem}
+.proj-name .mono{color:var(--forest);font-size:.82rem;font-weight:400}
+.proj-desc{color:var(--muted);font-size:.94rem;margin-top:.55rem;flex:1}
+.proj-desc b{color:var(--neon);font-weight:600}
+.proj-meta{display:flex;gap:1.3rem;margin-top:1.05rem;font-family:var(--mono);font-size:.78rem;color:var(--muted);flex-wrap:wrap}
+.proj-meta b{color:var(--green);font-weight:400}
+.proj-links{display:flex;gap:.6rem;margin-top:1.15rem}
+.pbtn{font-size:.82rem;font-weight:600;text-decoration:none;padding:.5rem 1.15rem;border:1px solid var(--line2);
+  color:var(--neon);background:rgba(50,255,135,.05);transition:.25s;
+  clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
+.pbtn:hover{background:rgba(50,255,135,.14);box-shadow:0 0 16px rgba(50,255,135,.25)}
+.pbtn.alt{color:var(--forest);border-color:rgba(0,138,69,.35);background:rgba(0,138,69,.05)}
+.pbtn.alt:hover{background:rgba(0,138,69,.13)}
+
+/* ============ EDUCATION + CERTS ============ */
+.edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem}
+.edu-card{background:var(--panel);border:1px solid var(--line);padding:1.6rem 1.7rem;
+  clip-path:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px)}
+.edu-head{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;flex-wrap:wrap}
+.edu-deg{font-weight:800;font-size:1.12rem}
+.edu-date{font-family:var(--mono);font-size:.78rem;color:var(--neon);border:1px solid var(--line);padding:.2rem .7rem;white-space:nowrap}
+.edu-school{color:var(--text);font-size:.94rem;margin-top:.35rem}
+.edu-note{color:var(--muted);font-size:.88rem;margin-top:.55rem}
+.edu-note b{color:var(--green);font-weight:600}
+.cert-list{margin-top:1rem;display:flex;flex-direction:column;gap:.7rem}
+.cert{display:flex;align-items:center;gap:.8rem;font-size:.92rem;color:var(--muted)}
+.cert svg{width:19px;height:19px;color:var(--green);flex-shrink:0}
+.cert b{color:var(--text);font-weight:600}
+.cert .yr{font-family:var(--mono);font-size:.76rem;color:var(--muted);margin-inline-start:auto}
+
+/* ============ CONTACT ============ */
+#contact{background:linear-gradient(180deg,transparent,rgba(2,17,8,.8) 25%,rgba(2,17,8,.8))}
+.contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:3rem;align-items:start}
+.ch-item{display:flex;align-items:center;gap:1.05rem;padding:1.05rem 1.2rem;border:1px solid var(--line);
+  background:var(--panel);margin-bottom:.95rem;text-decoration:none;transition:.3s;
+  clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px)}
+.ch-item:hover{border-color:var(--line2);transform:translateX(-5px);box-shadow:0 0 22px rgba(50,255,135,.14)}
+.ch-ico{width:46px;height:46px;flex-shrink:0;display:flex;align-items:center;justify-content:center;
+  border:1px solid var(--line2);color:var(--neon);clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+.ch-item:nth-child(even) .ch-ico{color:var(--forest);border-color:rgba(0,138,69,.3)}
+.ch-item svg{width:21px;height:21px}
+.ch-l{font-size:.78rem;color:var(--muted);font-family:var(--mono)}
+.ch-v{color:var(--text);font-weight:600;font-size:.97rem;direction:ltr;text-align:right}
+.ch-v.fa{direction:rtl}
+.form-card{background:var(--panel2);border:1px solid var(--line);padding:2rem;
+  clip-path:polygon(20px 0,100% 0,100% calc(100% - 20px),calc(100% - 20px) 100%,0 100%,0 20px)}
+.form-head{font-weight:800;font-size:1.2rem;margin-bottom:.4rem}
+.form-head span{color:var(--neon)}
+.form-note{font-family:var(--mono);font-size:.8rem;color:var(--muted);margin-bottom:1.5rem}
+.form-note i{color:var(--green);font-style:normal}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
+.f-field{margin-bottom:1.1rem}
+.f-field label{display:block;font-size:.85rem;font-weight:600;margin-bottom:.45rem}
+.f-field label i{color:var(--forest);font-style:normal}
+.f-field input,.f-field textarea{width:100%;background:rgba(50,255,135,.035);border:1px solid var(--line);color:var(--text);
+  font-family:inherit;font-size:.95rem;padding:.78rem 1rem;transition:.25s;
+  clip-path:polygon(9px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%,0 9px)}
+.f-field input::placeholder,.f-field textarea::placeholder{color:#52745e}
+.f-field input:focus,.f-field textarea:focus{outline:none;border-color:var(--neon);background:rgba(50,255,135,.07);
+  box-shadow:0 0 0 3px rgba(50,255,135,.12)}
+.f-field textarea{resize:vertical;min-height:130px}
+.form-ok{border:1px solid rgba(114,255,166,.4);background:rgba(114,255,166,.07);color:var(--green);
+  padding:1.1rem 1.3rem;margin-top:1rem;font-size:.92rem;display:none;
+  clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+.form-ok.show{display:block;animation:fadeUp .5s ease}
+
+/* ============ FOOTER ============ */
+footer{border-top:1px solid var(--line);padding:2.2rem 0;position:relative;z-index:1;background:rgba(0,7,3,.85)}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:1.2rem;flex-wrap:wrap}
+.foot p{color:var(--muted);font-size:.86rem}
+.foot .mono{color:var(--neon)}
+.socials{display:flex;gap:.65rem}
+.socials a{width:38px;height:38px;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);
+  color:var(--muted);transition:.25s;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
+.socials a:hover{color:var(--neon);border-color:var(--neon);box-shadow:0 0 14px rgba(50,255,135,.3);transform:translateY(-3px)}
+.socials svg{width:17px;height:17px}
+
+/* toast */
+#toast{position:fixed;bottom:26px;inset-inline-start:50%;transform:translateX(50%) translateY(80px);z-index:300;
+  background:rgba(0,13,6,.95);border:1px solid var(--line2);color:var(--neon);padding:.85rem 1.5rem;font-size:.9rem;
+  opacity:0;transition:.4s ease;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);
+  display:flex;align-items:center;gap:.6rem;pointer-events:none;white-space:nowrap}
+#toast.show{opacity:1;transform:translateX(50%) translateY(0)}
+#toast::before{content:'▶';color:var(--green);font-size:.7rem}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width:1020px){
+  .skills-grid{grid-template-columns:repeat(2,1fr)}
+  .hero-grid{grid-template-columns:1fr;text-align:center}
+  .hero-en{text-align:center}
+  .hero-type{justify-content:center}
+  .hero-desc{margin-inline:auto}
+  .hero-cta{justify-content:center}
+  .hero-visual{margin-top:1rem}
+  .about-grid,.contact-grid,.edu-grid,.proj-grid{grid-template-columns:1fr}
+  .fc3{inset-inline-start:2%}
+}
+@media (max-width:820px){
+  .nav-links{position:fixed;top:0;inset-inline-end:0;height:100svh;width:min(300px,80vw);flex-direction:column;justify-content:center;
+    background:rgba(1,12,5,.97);border-inline-start:1px solid var(--line);transform:translateX(-100%);transition:transform .4s ease;
+    gap:2rem;backdrop-filter:blur(14px)}
+  .nav-links.open{transform:none}
+  .hamburger{display:flex;z-index:112}
+  section{padding:80px 0}
+}
+@media (max-width:600px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .f-row{grid-template-columns:1fr}
+  .skills-grid{grid-template-columns:1fr}
+  .sec-head{margin-bottom:2.4rem}
+  .term-body{font-size:.78rem}
+  .boot-lines{font-size:.72rem}
+  .float-chip{display:none}
+  .hero{padding-top:100px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}
+  html{scroll-behavior:auto}
+}
+
+/* === Hamed Ghasemi / exclusively black and green === */
+:root{color-scheme:dark}
+body{background:#000703}
+.hero-name{background:none!important;color:#d4ffe0!important;-webkit-text-fill-color:#d4ffe0;filter:drop-shadow(0 0 20px rgba(50,255,135,.24))}
+.hero-name .glitch{color:#91ffb4!important;-webkit-text-fill-color:#91ffb4!important}
+.glitch::before,.glitch::after{-webkit-text-fill-color:currentColor}
+.hero-visual .robot-svg{width:76%}
+.ch-ico{font-family:var(--mono);font-size:1.35rem;font-weight:800}
+.socials .mono{font-size:.78rem;color:var(--neon);direction:ltr;letter-spacing:1px}
+@media(max-width:820px){.nav-links{overflow-y:auto;padding:6rem 1rem;gap:1.5rem}}
+
+/* Bilingual, typography and user-supplied profile refinements */
+.i18n-fa{display:none!important}
+html[lang="fa"] .i18n-en{display:none!important}
+html[lang="fa"] .i18n-fa{display:revert!important}
+html[lang="en"] body{font-family:'Manrope','Segoe UI',Arial,sans-serif;line-height:1.8}
+html[lang="fa"] body{font-family:var(--sans);line-height:1.9}
+html[lang="en"] .hero-hello,html[lang="en"] .hero-en{text-align:left}
+html[lang="fa"] .hero-hello,html[lang="fa"] .hero-en{text-align:right}
+html[lang="en"] .skill-lvl{text-align:left}
+html[lang="fa"] .skill-lvl{text-align:right}
+html[lang="en"] .hero-name{font-size:clamp(2.45rem,5.25vw,4.4rem);letter-spacing:-.045em}
+html[lang="fa"] .hero-name{font-size:clamp(2.45rem,5.25vw,4.4rem);letter-spacing:normal}
+.hero-copy{min-width:0}
+.hero-name .glitch{white-space:normal}
+.sec-title>.i18n-en,.sec-title>.i18n-fa{color:inherit}
+.lang-actions{display:flex;align-items:center;gap:.6rem;flex-shrink:0}
+.lang-toggle{border:1px solid var(--line2);background:rgba(0,25,10,.78);color:var(--neon);padding:.55rem .9rem;cursor:pointer;font-family:var(--mono);font-size:.82rem;letter-spacing:.04em;transition:background .2s,transform .2s;white-space:nowrap}
+.lang-toggle:hover{background:rgba(50,255,135,.12);transform:translateY(-2px)}
+.lang-toggle:focus-visible{outline:2px solid var(--neon);outline-offset:3px}
+.logo>span{font-family:var(--display);letter-spacing:.03em;font-size:.88rem}
+html[lang="fa"] .logo>span{font-family:var(--sans);font-size:1.08rem}
+.nav-links{gap:1.35rem}
+.nav-links a{font-size:.9rem}
+.hero-hello{letter-spacing:.14em}
+.hero-desc{max-width:610px}
+html[lang="en"] .hero-desc{font-size:1.04rem;line-height:1.95}
+.stats{grid-template-columns:repeat(4,1fr)}
+.stat-num{font-size:1.55rem}
+.stat-label{font-size:.73rem;line-height:1.6}
+.skill-card{min-height:254px}
+.skill-index{font-size:.73rem;color:var(--forest);float:right}
+html[lang="fa"] .skill-index{float:left}
+.skill-glyph{font-family:var(--mono);font-size:2.05rem;font-weight:bold;color:var(--neon);height:52px;margin-bottom:.8rem}
+.skill-tech{font-family:var(--mono);font-size:.79rem;color:var(--green);margin-top:.8rem;text-align:left;line-height:1.8;overflow-wrap:anywhere}
+.skill-note{margin-top:1rem}
+.skills-grid{grid-template-columns:repeat(3,1fr)}
+.tl-description{margin-top:.72rem;color:var(--muted);font-size:.94rem}
+.tl-co{color:var(--green);font-weight:600}
+.about-tags .tag{white-space:normal}
+.project-empty{border:1px solid var(--line);background:radial-gradient(circle at 70% 30%,rgba(50,255,135,.055),transparent 45%),rgba(4,27,13,.62);padding:2.5rem;min-height:235px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;clip-path:var(--chamfer);gap:.9rem}
+.project-empty .terminal-mark{font-family:var(--mono);font-size:1.65rem;color:var(--neon)}
+.project-empty h3{font-size:1.15rem;color:var(--text)}
+.project-empty p{color:var(--muted);font-size:.9rem;max-width:570px}
+.edu-grid{grid-template-columns:repeat(3,1fr)}
+.edu-card{height:100%}
+.edu-school{color:var(--green)}
+.edu-date{font-size:.7rem}
+.contact-grid{grid-template-columns:1fr 1.12fr;align-items:stretch}
+.ch-item{cursor:pointer}
+.ch-v{direction:ltr;text-align:left;overflow-wrap:anywhere;display:inline-block}
+.contact-cta{height:100%;display:flex;flex-direction:column;justify-content:center}
+.contact-cta .form-head{font-size:clamp(1.35rem,2.5vw,1.8rem)}
+.contact-cta .about-text{margin-top:.8rem}
+.contact-cta .btn{margin-top:1.75rem;align-self:flex-start}
+.footer-credit{line-height:1.6}
+html[lang="fa"] .contact-cta .btn{align-self:flex-start}
+html[lang="fa"] .term-body{direction:ltr;text-align:left}
+html[lang="en"] .hero-type{justify-content:flex-start}
+html[lang="fa"] .hero-type{justify-content:flex-start}
+html[lang="en"] .hero-grid{grid-template-columns:1.2fr .8fr}
+html[lang="fa"] .hero-grid{grid-template-columns:1.12fr .88fr}
+@media(max-width:1150px){.nav-links{gap:.95rem}.nav-links a{font-size:.82rem}}
+@media(max-width:1020px){
+  .skills-grid{grid-template-columns:repeat(2,1fr)}
+  html[lang="en"] .hero-grid,html[lang="fa"] .hero-grid{grid-template-columns:1fr}
+  html[lang="en"] .hero-hello,html[lang="fa"] .hero-hello{text-align:center}
+  html[lang="en"] .hero-type,html[lang="fa"] .hero-type{justify-content:center}
+  .hero-cta{justify-content:center}
+  .edu-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:820px){
+  html[dir="ltr"] .nav-links{transform:translateX(105%)}
+  html[dir="ltr"] .nav-links.open{transform:translateX(0)}
+  html[dir="rtl"] .nav-links{transform:translateX(-105%)}
+  html[dir="rtl"] .nav-links.open{transform:translateX(0)}
+  .nav-links{gap:1.25rem}
+  .nav-links a{font-size:1rem}
+  .lang-actions{margin-inline-start:auto}
+}
+@media(max-width:600px){
+  .skills-grid,.edu-grid{grid-template-columns:1fr}
+  .project-empty{padding:2rem 1.1rem}
+  .logo>span{font-size:.72rem}
+  html[lang="fa"] .logo>span{font-size:.95rem}
+  .lang-toggle{padding:.46rem .68rem;font-size:.75rem}
+  html[lang="en"] .hero-name{font-size:clamp(2.15rem,10vw,3.4rem)}
+  .hero-type{font-size:1.04rem}
+  .contact-grid{grid-template-columns:1fr}
+  .foot{justify-content:center;text-align:center}
+}
+@media(max-width:365px){.logo .hexlogo{width:26px;height:26px}.logo>span{font-size:.68rem}.nav-inner{gap:.5rem}}
+</style>
+</head>
+<body>
+<div class="grid-bg" aria-hidden="true"></div>
+<div class="scanlines" aria-hidden="true"></div>
+<div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+<div id="progress" aria-hidden="true"></div>
+<div id="preloader" role="status" aria-label="Loading personal portfolio"><div class="boot-lines"><div>&gt; loading hamed.ghasemi ........... <span class="ok">[OK]</span></div><div>&gt; initializing software stack ..... <span class="ok">[OK]</span></div><div>&gt; checking network security ....... <span class="ok">[OK]</span></div><div>&gt; activating bilingual interface .. <span class="ok">[OK]</span></div><div class="dim">&gt; ACCESS GRANTED_</div></div></div>
+<header id="nav"><div class="wrap nav-inner">
+<a href="#hero" class="logo" aria-label="Back to top"><svg class="hexlogo" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,4 92,27 92,73 50,96 8,73 8,27" fill="none" stroke="#36ff84" stroke-width="6"/><circle cx="50" cy="50" r="13" fill="#008b4a"/></svg><span><span class="i18n-en">HAMED GHASEMI</span><span class="i18n-fa">حامد قاسمی</span></span></a>
+<nav class="nav-links" id="navLinks" aria-label="Primary navigation">
+<a class="active" href="#hero"><span class="i18n-en">Home</span><span class="i18n-fa">خانه</span></a><a href="#about"><span class="i18n-en">About</span><span class="i18n-fa">درباره من</span></a><a href="#skills"><span class="i18n-en">Skills</span><span class="i18n-fa">مهارت‌ها</span></a><a href="#exp"><span class="i18n-en">Experience</span><span class="i18n-fa">سوابق</span></a><a href="#projects"><span class="i18n-en">Projects</span><span class="i18n-fa">پروژه‌ها</span></a><a href="#edu"><span class="i18n-en">Education</span><span class="i18n-fa">تحصیلات</span></a><a href="#contact"><span class="i18n-en">Contact</span><span class="i18n-fa">تماس</span></a>
+</nav>
+<div class="lang-actions"><button id="langToggle" class="lang-toggle" type="button" aria-label="Switch to Persian"><span class="i18n-en">FA / فارسی</span><span class="i18n-fa">EN / English</span></button><button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button></div>
+</div></header>
+<main>
+<section class="hero" id="hero"><canvas id="net" aria-hidden="true"></canvas><div class="hero-glow" aria-hidden="true"></div><div class="wrap hero-grid"><div class="hero-copy">
+<span class="status-pill"><span class="i18n-en">AVAILABLE FOR PROJECT INQUIRIES</span><span class="i18n-fa">آماده بررسی همکاری‌های پروژه‌ای</span></span>
+<p class="hero-hello"><span class="i18n-en">// HELLO, I AM</span><span class="i18n-fa">// سلام، من</span></p>
+<h1 class="hero-name"><span class="glitch i18n-en" data-text="HAMED GHASEMI">HAMED GHASEMI</span><span class="glitch i18n-fa" data-text="حامد قاسمی">حامد قاسمی</span></h1>
+<p class="hero-en">SOFTWARE <b>·</b> NETWORKS <b>·</b> SECURITY</p>
+<div class="hero-type" aria-label="Professional specialties"><span class="tagmark">&lt;/&gt;</span><span id="typed">Software Developer</span><span class="type-cursor" aria-hidden="true"></span></div>
+<p class="hero-desc"><span class="i18n-en">I build software, work with network infrastructure, and help strengthen cybersecurity through security assessment and penetration testing. My focus brings together <b>development</b>, <b>networks</b>, and <b>information security</b>.</span><span class="i18n-fa">من <b>حامد قاسمی</b>، برنامه‌نویس و متخصص شبکه و امنیت هستم. در حوزه <b>توسعه نرم‌افزار</b>، <b>زیرساخت شبکه</b> و <b>ارزیابی امنیت و تست نفوذ</b> فعالیت می‌کنم.</span></p>
+<div class="hero-cta"><a href="#exp" class="btn btn-primary"><span class="i18n-en">Explore experience</span><span class="i18n-fa">مشاهده سوابق</span></a><a href="#contact" class="btn btn-ghost"><span class="i18n-en">Discuss a project</span><span class="i18n-fa">گفت‌وگو درباره پروژه</span></a></div>
+<div class="stats"><div class="stat"><div class="stat-num mono">01</div><div class="stat-label"><span class="i18n-en">SOFTWARE</span><span class="i18n-fa">نرم‌افزار</span></div></div><div class="stat"><div class="stat-num mono">02</div><div class="stat-label"><span class="i18n-en">NETWORKS</span><span class="i18n-fa">شبکه</span></div></div><div class="stat"><div class="stat-num mono">03</div><div class="stat-label"><span class="i18n-en">CYBERSECURITY</span><span class="i18n-fa">امنیت</span></div></div><div class="stat"><div class="stat-num mono">04</div><div class="stat-label"><span class="i18n-en">AI / ML</span><span class="i18n-fa">هوش مصنوعی</span></div></div></div>
+</div><div aria-hidden="true" class="hero-visual">
+<div class="ring r1"></div>
+<div class="ring r2"></div>
+<div class="ring r3"></div>
+<div class="hex-frame">
+<div class="hex-scan"></div>
+<svg aria-label="نشان حامد قاسمی" class="robot-svg" fill="none" role="img" viewbox="0 0 200 200">
+<path d="M100 14 165 48v68c0 38-32 60-65 73-33-13-65-35-65-73V48z" fill="rgba(50,255,135,.055)" stroke="#36ff84" stroke-width="3"></path>
+<path d="M100 32 148 58v55c0 25-21 44-48 56-27-12-48-31-48-56V58z" stroke="#008b4a" stroke-width="2"></path>
+<path d="M55 93H28M145 93h27M100 33V16M100 170v15" stroke="#91ffb4" stroke-linecap="round" stroke-width="2"></path>
+<circle cx="28" cy="93" fill="#36ff84" r="4"></circle><circle cx="172" cy="93" fill="#36ff84" r="4"></circle>
+<circle cx="100" cy="15" fill="#36ff84" r="4"></circle><circle cx="100" cy="186" fill="#36ff84" r="4"></circle>
+<text fill="#d4ffe0" font-family="Orbitron,monospace" font-size="52" font-weight="900" text-anchor="middle" x="100" y="118">HG</text>
+<path d="M76 131H124" stroke="#36ff84" stroke-width="2"></path>
+<text fill="#91ffb4" font-family="monospace" font-size="10" letter-spacing="3" text-anchor="middle" x="100" y="149">ONLINE</text>
+</svg></div>
+<span class="float-chip fc1">HG // ONLINE</span>
+<span class="float-chip fc2">BLACK × GREEN</span>
+<span class="float-chip fc3">CODE // SECURITY</span>
+</div></div><div class="scroll-hint" aria-hidden="true"></div></section>
+<section id="about"><div class="wrap">
+<div class="sec-head reveal"><p class="sec-tag">01 // WHO_AM_I</p><h2 class="sec-title"><span class="i18n-en">About <span>me</span></span><span class="i18n-fa">درباره <span>من</span></span></h2><p class="sec-sub"><span class="i18n-en">Software engineering meets network and information security.</span><span class="i18n-fa">تلاقی توسعه نرم‌افزار، شبکه و امنیت اطلاعات.</span></p></div>
+<div class="about-grid"><div class="reveal"><p class="about-lead"><span class="i18n-en">I’m <b>Hamed Ghasemi</b>, a <span class="hl">software developer</span> and <span class="hl">network &amp; security specialist</span>.</span><span class="i18n-fa">من <b>حامد قاسمی</b> هستم؛ <span class="hl">برنامه‌نویس</span> و <span class="hl">متخصص شبکه و امنیت</span>.</span></p>
+<p class="about-text"><span class="i18n-en">My work experience includes software development, security analysis, and penetration testing across multiple companies. I also study artificial intelligence topics, including machine learning, deep learning, and reinforcement learning.</span><span class="i18n-fa">تجربه کاری من شامل برنامه‌نویسی، تحلیل امنیت و تست نفوذ در چند شرکت است. همچنین در زمینه‌های یادگیری ماشین، یادگیری عمیق و یادگیری تقویتی فعالیت و مطالعه دارم.</span></p>
+<p class="about-text"><span class="i18n-en">I am currently a <b>Ph.D. student in Computer Engineering</b>, with a completed master’s degree in Computer Engineering and an additional educational background in Information Security. This portfolio is a space for my professional identity and future project showcases.</span><span class="i18n-fa">در حال حاضر <b>دانشجوی دکترای مهندسی کامپیوتر</b> هستم، مدرک کارشناسی ارشد مهندسی کامپیوتر دارم و در رشته امنیت اطلاعات نیز فارغ‌التحصیل شده‌ام. این وب‌سایت برای معرفی هویت حرفه‌ای و ارائه پروژه‌های من طراحی شده است.</span></p>
+<div class="about-tags"><span class="tag"><span class="i18n-en">SOFTWARE DEVELOPMENT</span><span class="i18n-fa">برنامه‌نویسی</span></span><span class="tag"><span class="i18n-en">PENETRATION TESTING</span><span class="i18n-fa">تست نفوذ</span></span><span class="tag"><span class="i18n-en">NETWORK SECURITY</span><span class="i18n-fa">امنیت شبکه</span></span><span class="tag"><span class="i18n-en">MACHINE LEARNING</span><span class="i18n-fa">یادگیری ماشین</span></span></div></div>
+<div class="reveal"><div class="term"><div class="term-bar"><i></i><i></i><i></i><span class="tt">hamed@security-lab:~</span></div><div class="term-body">
+<span class="c4">$</span> <span class="c1">whoami</span><br>
+<span class="c3">name</span>: <span class="c2">"Hamed Ghasemi"</span><br>
+<span class="c3">role</span>: <span class="c2">"Developer / Network Security"</span><br>
+<span class="c3">education</span>: <span class="c2">"Computer Engineering PhD Student"</span><br>
+<span class="c3">focus</span>: <span class="c5">"Code · Networks · Pentesting"</span><br><br>
+<span class="c4">$</span> <span class="c1">cat</span> tech_stack.txt<br>
+<span class="c2">&gt; C# / JavaScript / PHP / Java / Kotlin</span><br>
+<span class="c2">&gt; CCNA / MikroTik / LPIC / MCSA</span><br>
+<span class="c2">&gt; OWASP / Security Assessment</span><br>
+<span class="c2">&gt; ML / DL / Reinforcement Learning</span><br><br>
+<span class="c4">$</span> <span class="c1">echo</span> "Secure. Build. Improve."<br><span class="c2">Secure. Build. Improve.</span> <span class="term-cursor"></span>
+</div></div></div></div></div></section>
+<section id="skills"><div class="wrap">
+<div class="sec-head reveal"><p class="sec-tag">02 // TECH_STACK</p><h2 class="sec-title"><span class="i18n-en">Core <span>skills</span></span><span class="i18n-fa">مهارت‌های <span>اصلی</span></span></h2><p class="sec-sub"><span class="i18n-en">Development, infrastructure, cybersecurity, and artificial intelligence.</span><span class="i18n-fa">توسعه نرم‌افزار، زیرساخت، امنیت سایبری و هوش مصنوعی.</span></p></div>
+<div class="skills-grid"><article class="skill-card reveal"><span class="skill-index mono">// 01</span><div class="skill-glyph" aria-hidden="true">&lt;/&gt;</div><h3 class="skill-name"><span class="i18n-en">Software Development</span><span class="i18n-fa">توسعه نرم‌افزار</span></h3><p class="skill-tech" dir="ltr">C# · JavaScript · PHP · Java · Kotlin</p><p class="skill-note"><span class="i18n-en">Application development and programming across multiple languages.</span><span class="i18n-fa">توسعه نرم‌افزار و برنامه‌نویسی با زبان‌های مختلف.</span></p></article>
+<article class="skill-card reveal"><span class="skill-index mono">// 02</span><div class="skill-glyph" aria-hidden="true">◎</div><h3 class="skill-name"><span class="i18n-en">Network & Systems</span><span class="i18n-fa">شبکه و سیستم‌ها</span></h3><p class="skill-tech" dir="ltr">CCNA · MikroTik · MCSA · LPIC-1 / 2 / 3</p><p class="skill-note"><span class="i18n-en">Networking, systems administration, and Linux-related knowledge areas.</span><span class="i18n-fa">شبکه، مدیریت سیستم‌ها و مباحث مرتبط با لینوکس.</span></p></article>
+<article class="skill-card reveal"><span class="skill-index mono">// 03</span><div class="skill-glyph" aria-hidden="true">⌘</div><h3 class="skill-name"><span class="i18n-en">Cybersecurity</span><span class="i18n-fa">امنیت سایبری</span></h3><p class="skill-tech" dir="ltr">Penetration Testing · OWASP · OWASP Top 10</p><p class="skill-note"><span class="i18n-en">Information security and penetration testing, including OWASP-oriented practices.</span><span class="i18n-fa">امنیت اطلاعات و تست نفوذ با تمرکز بر رویکردها و مباحث OWASP.</span></p></article>
+<article class="skill-card reveal"><span class="skill-index mono">// 04</span><div class="skill-glyph" aria-hidden="true">◇</div><h3 class="skill-name"><span class="i18n-en">Artificial Intelligence</span><span class="i18n-fa">هوش مصنوعی</span></h3><p class="skill-tech" dir="ltr">Machine Learning · Deep Learning · Reinforcement Learning</p><p class="skill-note"><span class="i18n-en">Machine learning, deep learning, and reinforcement learning.</span><span class="i18n-fa">یادگیری ماشین، یادگیری عمیق و یادگیری تقویتی.</span></p></article>
+<article class="skill-card reveal"><span class="skill-index mono">// 05</span><div class="skill-glyph" aria-hidden="true">✳</div><h3 class="skill-name"><span class="i18n-en">AI Tools</span><span class="i18n-fa">ابزارهای هوش مصنوعی</span></h3><p class="skill-tech" dir="ltr">ChatGPT · Claude</p><p class="skill-note"><span class="i18n-en">Using modern AI assistants as part of the technical toolkit.</span><span class="i18n-fa">استفاده از دستیارهای هوش مصنوعی در مجموعه ابزارهای فنی.</span></p></article></div>
+<div class="marquee reveal" aria-hidden="true"><div class="marquee-track"><span>C#</span><span>JAVASCRIPT</span><span>PHP</span><span>JAVA</span><span>KOTLIN</span><span>CCNA</span><span>MIKROTIK</span><span>OWASP</span><span>LPIC</span><span>ML / DL</span><span>CHATGPT</span><span>CLAUDE</span><span>C#</span><span>JAVASCRIPT</span><span>PHP</span><span>JAVA</span><span>KOTLIN</span><span>CCNA</span><span>MIKROTIK</span><span>OWASP</span><span>LPIC</span><span>ML / DL</span><span>CHATGPT</span><span>CLAUDE</span></div></div>
+</div></section>
+<section id="exp"><div class="wrap">
+<div class="sec-head reveal"><p class="sec-tag">03 // CAREER_LOG</p><h2 class="sec-title"><span class="i18n-en">Professional <span>experience</span></span><span class="i18n-fa">سوابق <span>حرفه‌ای</span></span></h2><p class="sec-sub"><span class="i18n-en">Software development, information security, and penetration testing.</span><span class="i18n-fa">برنامه‌نویسی، امنیت اطلاعات و تست نفوذ.</span></p></div>
+<div class="tl"><article class="tl-item reveal"><div class="tl-card"><span class="tl-date"><span class="i18n-en">NOW // 1+ YEAR</span><span class="i18n-fa">اکنون // بیش از ۱ سال</span></span><h3 class="tl-role"><span class="i18n-en">Current position</span><span class="i18n-fa">سمت فعلی</span></h3><div class="tl-co"><span class="i18n-en">Rayan Samaneh Arka</span><span class="i18n-fa">رایان سامانه آرکا</span></div><p class="tl-description"><span class="i18n-en">Working at Rayan Samaneh Arka.</span><span class="i18n-fa">در حال فعالیت در شرکت رایان سامانه آرکا.</span></p><div class="tl-tags"><span class="tag">CURRENT</span><span class="tag">PROFESSIONAL</span></div></div></article>
+<article class="tl-item reveal"><div class="tl-card"><span class="tl-date"><span class="i18n-en">PREVIOUS // 1+ YEAR</span><span class="i18n-fa">پیش‌تر // بیش از ۱ سال</span></span><h3 class="tl-role"><span class="i18n-en">Security Analyst & Penetration Tester</span><span class="i18n-fa">کارشناس امنیت و تست نفوذ</span></h3><div class="tl-co"><span class="i18n-en">Arya Mersad</span><span class="i18n-fa">آریا مرصاد</span></div><p class="tl-description"><span class="i18n-en">Information security and penetration testing.</span><span class="i18n-fa">فعالیت در حوزه امنیت اطلاعات و تست نفوذ.</span></p><div class="tl-tags"><span class="tag">SECURITY</span><span class="tag">PENTEST</span></div></div></article>
+<article class="tl-item reveal"><div class="tl-card"><span class="tl-date"><span class="i18n-en">4 YEARS</span><span class="i18n-fa">۴ سال</span></span><h3 class="tl-role"><span class="i18n-en">Software Developer & Penetration Tester</span><span class="i18n-fa">برنامه‌نویس و متخصص تست نفوذ</span></h3><div class="tl-co"><span class="i18n-en">Rahyaft Dadeh Pardazi Arka</span><span class="i18n-fa">رهیافت داده پردازی آرکا</span></div><p class="tl-description"><span class="i18n-en">Software development and penetration testing.</span><span class="i18n-fa">برنامه‌نویسی و تست نفوذ.</span></p><div class="tl-tags"><span class="tag">DEVELOPMENT</span><span class="tag">PENTEST</span></div></div></article>
+<article class="tl-item reveal"><div class="tl-card"><span class="tl-date"><span class="i18n-en">6 MONTHS</span><span class="i18n-fa">۶ ماه</span></span><h3 class="tl-role"><span class="i18n-en">Software Developer</span><span class="i18n-fa">برنامه‌نویس</span></h3><div class="tl-co"><span class="i18n-en">Toseegaran Narm Afzar Azarbayjan</span><span class="i18n-fa">توسعه گران نرم افزار آذربایجان</span></div><p class="tl-description"><span class="i18n-en">Software development.</span><span class="i18n-fa">برنامه‌نویسی و توسعه نرم‌افزار.</span></p><div class="tl-tags"><span class="tag">SOFTWARE</span></div></div></article></div>
+</div></section>
+<section id="projects"><div class="wrap">
+<div class="sec-head reveal"><p class="sec-tag">04 // PROJECTS</p><h2 class="sec-title"><span class="i18n-en">Selected <span>projects</span></span><span class="i18n-fa">پروژه‌های <span>منتخب</span></span></h2><p class="sec-sub"><span class="i18n-en">A dedicated place for future project case studies.</span><span class="i18n-fa">بخشی اختصاصی برای انتشار پروژه‌ها و نمونه‌کارها.</span></p></div>
+<div class="project-empty reveal"><div class="terminal-mark">&lt; projects /&gt; <span class="term-cursor"></span></div><h3><span class="i18n-en">Project showcase is being prepared</span><span class="i18n-fa">بخش پروژه‌ها در حال تکمیل است</span></h3><p><span class="i18n-en">A selection of real project case studies and links will be featured here.</span><span class="i18n-fa">نمونه‌کارهای واقعی و لینک پروژه‌ها به‌زودی در این بخش معرفی می‌شوند.</span></p></div>
+</div></section>
+<section id="edu"><div class="wrap">
+<div class="sec-head reveal"><p class="sec-tag">05 // EDUCATION</p><h2 class="sec-title"><span class="i18n-en">Academic <span>background</span></span><span class="i18n-fa">سوابق <span>تحصیلی</span></span></h2><p class="sec-sub"><span class="i18n-en">Computer Engineering and Information Security.</span><span class="i18n-fa">مهندسی کامپیوتر و امنیت اطلاعات.</span></p></div>
+<div class="edu-grid">
+<article class="edu-card reveal"><div class="edu-head"><div><h3 class="edu-deg"><span class="i18n-en">Ph.D. in Computer Engineering</span><span class="i18n-fa">دکترای مهندسی کامپیوتر</span></h3><p class="edu-school"><span class="i18n-en">Currently studying</span><span class="i18n-fa">در حال تحصیل</span></p></div><span class="edu-date"><span class="i18n-en">IN PROGRESS</span><span class="i18n-fa">در حال تحصیل</span></span></div><p class="edu-note"><span class="i18n-en">Continuing doctoral studies in Computer Engineering.</span><span class="i18n-fa">در حال ادامه تحصیل در مقطع دکترای مهندسی کامپیوتر.</span></p></article>
+<article class="edu-card reveal"><div class="edu-head"><div><h3 class="edu-deg"><span class="i18n-en">M.Sc. in Computer Engineering</span><span class="i18n-fa">کارشناسی ارشد مهندسی کامپیوتر</span></h3><p class="edu-school"><span class="i18n-en">Graduate</span><span class="i18n-fa">فارغ‌التحصیل</span></p></div><span class="edu-date"><span class="i18n-en">COMPLETED</span><span class="i18n-fa">پایان‌یافته</span></span></div><p class="edu-note"><span class="i18n-en">Graduated with a master’s degree in Computer Engineering.</span><span class="i18n-fa">فارغ‌التحصیل مقطع کارشناسی ارشد مهندسی کامپیوتر.</span></p></article>
+<article class="edu-card reveal"><div class="edu-head"><div><h3 class="edu-deg"><span class="i18n-en">Information Security</span><span class="i18n-fa">امنیت اطلاعات</span></h3><p class="edu-school"><span class="i18n-en">Graduate</span><span class="i18n-fa">فارغ‌التحصیل</span></p></div><span class="edu-date"><span class="i18n-en">COMPLETED</span><span class="i18n-fa">پایان‌یافته</span></span></div><p class="edu-note"><span class="i18n-en">Completed education in Information Security.</span><span class="i18n-fa">فارغ‌التحصیل رشته امنیت اطلاعات.</span></p></article>
+</div></div></section>
+<section id="contact"><div class="wrap">
+<div class="sec-head reveal"><p class="sec-tag">06 // SECURE_UPLINK</p><h2 class="sec-title"><span class="i18n-en">Let’s <span>connect</span></span><span class="i18n-fa">راه‌های <span>ارتباط</span></span></h2><p class="sec-sub"><span class="i18n-en">For collaboration, software development and security-related project inquiries.</span><span class="i18n-fa">برای همکاری، توسعه نرم‌افزار و پروژه‌های مرتبط با شبکه و امنیت.</span></p></div>
+<div class="contact-grid"><div class="reveal">
+<a class="ch-item" href="mailto:hamed.ghasemi.gl@gmail.com" aria-label="Email Hamed Ghasemi"><span class="ch-ico" aria-hidden="true">@</span><span><span class="ch-l">EMAIL //</span><br><span class="ch-v">hamed.ghasemi.gl@gmail.com</span></span></a>
+<a class="ch-item" href="tel:+989222475545" aria-label="Call Hamed Ghasemi"><span class="ch-ico" aria-hidden="true">#</span><span><span class="ch-l"><span class="i18n-en">PHONE //</span><span class="i18n-fa">تلفن //</span></span><br><span class="ch-v" dir="ltr">09222475545</span></span></a>
+</div><div class="reveal"><div class="form-card contact-cta"><p class="form-note">// START_A_CONVERSATION</p><h3 class="form-head"><span class="i18n-en">Have a <span>project in mind?</span></span><span class="i18n-fa">برای همکاری <span>گفت‌وگو کنیم</span></span></h3><p class="about-text"><span class="i18n-en">Reach out directly by email to discuss a software, networking, or cybersecurity project. This button opens your email app; no messages are sent silently from this website.</span><span class="i18n-fa">برای گفت‌وگو درباره پروژه‌های نرم‌افزاری، شبکه یا امنیت، مستقیماً ایمیل ارسال کنید. این دکمه برنامه ایمیل شما را باز می‌کند و پیام بدون اقدام شما ارسال نمی‌شود.</span></p><a class="btn btn-primary" href="mailto:hamed.ghasemi.gl@gmail.com?subject=Project%20Inquiry%20-%20Hamed%20Ghasemi"><span class="i18n-en">Send an email</span><span class="i18n-fa">ارسال ایمیل</span></a></div></div>
+</div></div></section>
+</main>
+<footer><div class="wrap foot"><p class="footer-credit">© <span id="copyrightYear">2026</span> <span class="i18n-en">Hamed Ghasemi. All rights reserved.</span><span class="i18n-fa">حامد قاسمی. تمامی حقوق محفوظ است.</span></p><div class="socials"><span class="mono">HG // BLACK × GREEN</span></div></div></footer>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+(function(){
+'use strict';
+var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ===== Preloader ===== */
+var pre = document.getElementById('preloader');
+function hidePre(){ if(pre) pre.classList.add('done'); }
+if(pre){
+  var t = setTimeout(hidePre, reduceMotion ? 120 : 950);
+  pre.addEventListener('click', function(){ clearTimeout(t); hidePre(); });
+  setTimeout(function(){ pre.style.pointerEvents='none'; }, 1200);
+}
+
+/* ===== Navbar on scroll + progress bar ===== */
+var nav = document.getElementById('nav');
+var progress = document.getElementById('progress');
+var sections = Array.prototype.slice.call(document.querySelectorAll('main section[id]'));
+var navAs = Array.prototype.slice.call(document.querySelectorAll('.nav-links a'));
+function onScroll(){
+  var y = window.scrollY || document.documentElement.scrollTop;
+  if(nav) nav.classList.toggle('scrolled', y > 40);
+  if(progress){
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.width = (h > 0 ? (y / h) * 100 : 0) + '%';
+  }
+  /* active link */
+  var cur = '';
+  for(var i=0;i<sections.length;i++){
+    if(sections[i].offsetTop - 140 <= y) cur = sections[i].id;
+  }
+  if(!cur && sections.length) cur = sections[0].id;
+  navAs.forEach(function(a){
+    a.classList.toggle('active', a.getAttribute('href') === '#' + cur);
+  });
+}
+window.addEventListener('scroll', onScroll, {passive:true});
+onScroll();
+
+/* ===== Mobile menu ===== */
+var burger = document.getElementById('hamburger');
+var links = document.getElementById('navLinks');
+if(burger && links){
+  burger.addEventListener('click', function(){
+    var open = links.classList.toggle('open');
+    burger.classList.toggle('open', open);
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  links.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      links.classList.remove('open');
+      burger.classList.remove('open');
+      burger.setAttribute('aria-expanded','false');
+    }
+  });
+}
+
+/* ===== Cursor glow (desktop) ===== */
+var glow = document.getElementById('cursorGlow');
+if(glow && !reduceMotion && window.matchMedia('(pointer:fine)').matches){
+  var gx=-999, gy=-999, tx=-999, ty=-999;
+  window.addEventListener('mousemove', function(e){ tx=e.clientX; ty=e.clientY; }, {passive:true});
+  (function loop(){
+    gx += (tx-gx)*.12; gy += (ty-gy)*.12;
+    glow.style.transform = 'translate(' + (gx-180) + 'px,' + (gy-180) + 'px)';
+    requestAnimationFrame(loop);
+  })();
+}else if(glow){ glow.style.display='none'; }
+
+/* ===== Neural network canvas ===== */
+var cv = document.getElementById('net');
+if(cv && !reduceMotion){
+  var ctx = cv.getContext('2d');
+  var pts = [], W=0, H=0, dpr = Math.min(window.devicePixelRatio||1, 2);
+  function resize(){
+    var r = cv.parentElement.getBoundingClientRect();
+    W = r.width; H = r.height;
+    cv.width = W*dpr; cv.height = H*dpr;
+    cv.style.width = W+'px'; cv.style.height = H+'px';
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    var n = Math.max(28, Math.min(70, Math.round(W*H/22000)));
+    pts = [];
+    for(var i=0;i<n;i++){
+      pts.push({x:Math.random()*W, y:Math.random()*H,
+        vx:(Math.random()-.5)*.38, vy:(Math.random()-.5)*.38,
+        r:Math.random()*1.7+.9});
+    }
+  }
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    var i,j,p,q,dx,dy,dist,md=Math.min(150, W*.14+70);
+    for(i=0;i<pts.length;i++){
+      p=pts[i];
+      p.x+=p.vx; p.y+=p.vy;
+      if(p.x<-20)p.x=W+20; if(p.x>W+20)p.x=-20;
+      if(p.y<-20)p.y=H+20; if(p.y>H+20)p.y=-20;
+      for(j=i+1;j<pts.length;j++){
+        q=pts[j]; dx=p.x-q.x; dy=p.y-q.y; dist=dx*dx+dy*dy;
+        if(dist < md*md){
+          var a = 1 - Math.sqrt(dist)/md;
+          ctx.strokeStyle = 'rgba(50,255,135,' + (a*.22).toFixed(3) + ')';
+          ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.moveTo(p.x,p.y); ctx.lineTo(q.x,q.y); ctx.stroke();
+        }
+      }
+    }
+    for(i=0;i<pts.length;i++){
+      p=pts[i];
+      ctx.fillStyle = i%7===0 ? 'rgba(0,138,69,.75)' : 'rgba(50,255,135,.6)';
+      ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,6.2832); ctx.fill();
+    }
+    requestAnimationFrame(draw);
+  }
+  resize();
+  window.addEventListener('resize', resize);
+  draw();
+}
+
+/* ===== Bilingual typewriter ===== */
+var typedEl = document.getElementById('typed');
+var typingTimer = null, phraseIndex=0, charIndex=0, deleting=false;
+var phrasesByLang = {
+  en:['Software Developer','Network & Security Specialist','Penetration Tester','Computer Engineering Ph.D. Student'],
+  fa:['برنامه‌نویس','متخصص شبکه و امنیت','متخصص تست نفوذ','دانشجوی دکترای مهندسی کامپیوتر']
+};
+function typeTick(){
+  if(!typedEl) return;
+  var lang=document.documentElement.lang==='fa'?'fa':'en';
+  var phrases=phrasesByLang[lang];
+  if(reduceMotion){ typedEl.textContent=phrases[phraseIndex]; return; }
+  var word=phrases[phraseIndex];
+  if(!deleting){
+    charIndex=Math.min(word.length,charIndex+1);
+    typedEl.textContent=word.slice(0,charIndex);
+    if(charIndex===word.length){deleting=true;typingTimer=setTimeout(typeTick,1700);return;}
+    typingTimer=setTimeout(typeTick,lang==='fa'?105:72);
+  }else{
+    charIndex=Math.max(0,charIndex-1);
+    typedEl.textContent=word.slice(0,charIndex);
+    if(charIndex===0){deleting=false;phraseIndex=(phraseIndex+1)%phrases.length;typingTimer=setTimeout(typeTick,350);return;}
+    typingTimer=setTimeout(typeTick,lang==='fa'?52:32);
+  }
+}
+function resetTyping(){
+  if(typingTimer) clearTimeout(typingTimer);
+  phraseIndex=0;charIndex=0;deleting=false;
+  if(typedEl){ typedEl.textContent=''; typeTick(); }
+}
+/* ===== Language switcher ===== */
+var langToggle=document.getElementById('langToggle');
+var burgerBtn=document.getElementById('hamburger');
+function setLanguage(lang){
+  lang = lang === 'fa' ? 'fa' : 'en';
+  document.documentElement.lang=lang;
+  document.documentElement.dir=lang==='fa'?'rtl':'ltr';
+  document.title=lang==='fa'
+    ? 'حامد قاسمی | برنامه‌نویس و متخصص شبکه و امنیت'
+    : 'Hamed Ghasemi | Software Developer & Network Security Specialist';
+  var description=document.querySelector('meta[name="description"]');
+  if(description) description.content=lang==='fa'
+    ? 'وب‌سایت شخصی حامد قاسمی؛ برنامه‌نویسی، امنیت شبکه، تست نفوذ و مهندسی کامپیوتر.'
+    : 'Hamed Ghasemi — software developer, network and cybersecurity specialist. Experience in software engineering, penetration testing, and computer networks.';
+  var locale=document.getElementById('ogLocale');
+  if(locale) locale.content=lang==='fa'?'fa_IR':'en_US';
+  if(langToggle) langToggle.setAttribute('aria-label',lang==='fa'?'Switch to English':'تغییر زبان به فارسی');
+  if(burgerBtn) burgerBtn.setAttribute('aria-label',lang==='fa'?'باز کردن منو':'Open menu');
+  if(links){ links.classList.remove('open'); if(burgerBtn){burgerBtn.classList.remove('open');burgerBtn.setAttribute('aria-expanded','false');} }
+  resetTyping();
+}
+if(langToggle) langToggle.addEventListener('click',function(){setLanguage(document.documentElement.lang==='en'?'fa':'en');});
+setLanguage('en'); /* English is always the initial/default language. */
+
+/* ===== Reveal on scroll ===== */
+var reveals = document.querySelectorAll('.reveal');
+if('IntersectionObserver' in window){
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+    });
+  }, {threshold:.12, rootMargin:'0px 0px -40px 0px'});
+  reveals.forEach(function(el){ io.observe(el); });
+}else{
+  reveals.forEach(function(el){ el.classList.add('in'); });
+}
+
+/* ===== Counters + skill bars ===== */
+function animateNum(el){
+  var target = parseInt(el.getAttribute('data-target'),10) || 0;
+  var dur = 1600, t0 = null;
+  function step(ts){
+    if(!t0) t0 = ts;
+    var k = Math.min((ts-t0)/dur, 1);
+    k = 1 - Math.pow(1-k, 3);
+    el.textContent = Math.round(target*k).toLocaleString('fa-IR');
+    if(k<1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+function fillBar(el){
+  el.style.width = el.getAttribute('data-w') + '%';
+}
+if('IntersectionObserver' in window){
+  var io2 = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){
+        if(en.target.classList.contains('counter')) animateNum(en.target);
+        if(en.target.classList.contains('bar')) en.target.querySelectorAll('i[data-w]').forEach(fillBar);
+        io2.unobserve(en.target);
+      }
+    });
+  }, {threshold:.4});
+  document.querySelectorAll('.counter').forEach(function(el){ io2.observe(el); });
+  document.querySelectorAll('.bar').forEach(function(el){ io2.observe(el); });
+}else{
+  document.querySelectorAll('.counter').forEach(animateNum);
+  document.querySelectorAll('.bar i[data-w]').forEach(fillBar);
+}
+
+/* Contact details and sending functionality will be enabled once real information is provided. */
+
+var yearEl=document.getElementById('copyrightYear');
+if(yearEl)yearEl.textContent=String(new Date().getFullYear());
+
+/* ===== Console easter egg ===== */
+try{
+  console.log('%c✓ HAMED GHASEMI — PORTFOLIO ONLINE', 'color:#36ff84;font-size:14px;font-weight:bold');
+  console.log('%cSoftware, Networks, Security // Hamed Ghasemi', 'color:#008b4a');
+}catch(e){}
+})();
+</script>
+</body>
+</html>
